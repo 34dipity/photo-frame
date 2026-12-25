@@ -30,7 +30,7 @@ pre-push)
 	input_status=0
 	protocol_file="$(mktemp)"
 	trap 'rm -f -- "${protocol_file}"' EXIT
-	if ! cat >"${protocol_file}"; then
+	if ! true 3<&0 || ! cat >"${protocol_file}"; then
 		echo '::error:: cannot read the Git pre-push protocol' >&2
 		exit 1
 	fi

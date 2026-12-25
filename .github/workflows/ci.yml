@@ -66,7 +66,7 @@ jobs:
       - name: Install biome (via bun)
         env:
           # renovate: datasource=npm depName=@biomejs/biome
-          BIOME_VERSION: "2.6.3"
+          BIOME_VERSION: "2.6.11"
         run: bun install -g "@biomejs/biome@${BIOME_VERSION}"
 
       - name: fmt-check

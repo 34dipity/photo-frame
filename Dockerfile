@@ -144,7 +144,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 # At runtime, with BUN_INSTALL unset, bun falls back to ~/.bun for those
 # dirs, which the dev user owns under /home/dev.
 # renovate: datasource=npm depName=bun
-ARG BUN_VERSION=1.4.4
+ARG BUN_VERSION=1.5.0
 RUN BUN_INSTALL=/usr/local bash -c 'curl -fsSL https://bun.sh/install | bash -s -- "bun-v${BUN_VERSION}"' \
  && bun --version \
  && ln -sf "$(which bun)" /usr/local/bin/node

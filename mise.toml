@@ -4,7 +4,7 @@
 
 [tools]
 biome                     = "2.6.11"
-bun                       = "1.4.4"
+bun                       = "1.5.0"
 "aqua:rustwasm/wasm-pack" = "0.15.0"
 
 # Tools the Dockerfile already installs via cargo-binstall — listed

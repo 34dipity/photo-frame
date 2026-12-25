@@ -202,7 +202,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 
 # BUN_INSTALL places global tools in /usr/local/bin.
 # renovate: datasource=npm depName=@biomejs/biome
-ARG BIOME_VERSION=2.6.3
+ARG BIOME_VERSION=2.6.11
 RUN BUN_INSTALL=/usr/local bun install -g "@biomejs/biome@${BIOME_VERSION}" lefthook \
  && biome --version \
  && lefthook version

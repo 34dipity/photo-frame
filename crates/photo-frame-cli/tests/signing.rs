@@ -106,6 +106,20 @@ fn closed_protocol_input_is_rejected() {
 }
 
 #[test]
+fn closed_protocol_input_is_rejected_when_cat_reads_it_as_empty() {
+    let output = command()
+        .args([
+            "-c",
+            "cat() { :; }; export -f cat; exec \"$BASH\" \"$1\" pre-push origin <&-",
+            "signing-test",
+        ])
+        .arg(root().join("scripts/check-signing.sh"))
+        .output()
+        .expect("run with a closed input descriptor");
+    assert_eq!(output.status.code(), Some(1), "{output:?}");
+}
+
+#[test]
 fn malformed_protocol_is_rejected() {
     assert_rejected(&run(b"missing-fields\n"));
 }
